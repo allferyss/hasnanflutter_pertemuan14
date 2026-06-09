@@ -16,6 +16,65 @@ class BerandaPage extends StatelessWidget {
 
   const BerandaPage({super.key, required this.onProfileSubmit});
 
+  void _showContextMenu(
+    BuildContext context,
+    Offset position,
+    String itemTitle,
+  ) {
+    showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        position.dx,
+        position.dy,
+        position.dx,
+        position.dy,
+      ),
+      elevation: 8,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      items: [
+        const PopupMenuItem<String>(
+          value: 'Edit Pertemuan',
+          child: Row(
+            children: [
+              Icon(Icons.edit, color: Colors.blue),
+              SizedBox(width: 10),
+              Text('Edit Pertemuan'),
+            ],
+          ),
+        ),
+        const PopupMenuItem<String>(
+          value: 'Hapus Pertemuan',
+          child: Row(
+            children: [
+              Icon(Icons.delete_outline, color: Colors.red),
+              SizedBox(width: 10),
+              Text('Hapus Pertemuan'),
+            ],
+          ),
+        ),
+        const PopupMenuItem<String>(
+          value: 'Bagikan',
+          child: Row(
+            children: [
+              Icon(Icons.share_outlined, color: Colors.green),
+              SizedBox(width: 10),
+              Text('Bagikan'),
+            ],
+          ),
+        ),
+      ],
+    ).then((value) {
+      if (value != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Fitur $value pada $itemTitle belum tersedia'),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     // Card Pertemuan
@@ -73,6 +132,41 @@ class BerandaPage extends StatelessWidget {
           "Dashboard",
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          PopupMenuButton<String>(
+            tooltip: 'Opsi Menu',
+            onSelected: (String value) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Fitur $value belum tersedia'),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+              const PopupMenuItem<String>(
+                value: 'Edit Semua Pertemuan',
+                child: Row(
+                  children: [
+                    Icon(Icons.edit_note, color: Colors.blue),
+                    SizedBox(width: 10),
+                    Text('Edit Semua Pertemuan'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: 'Bantuan',
+                child: Row(
+                  children: [
+                    Icon(Icons.help_outline, color: Colors.green),
+                    SizedBox(width: 10),
+                    Text('Bantuan'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -91,6 +185,20 @@ class BerandaPage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = items[index];
                 return GestureDetector(
+                  onLongPressStart: (details) {
+                    _showContextMenu(
+                      context,
+                      details.globalPosition,
+                      item.title,
+                    );
+                  },
+                  onSecondaryTapDown: (details) {
+                    _showContextMenu(
+                      context,
+                      details.globalPosition,
+                      item.title,
+                    );
+                  },
                   onTap: () {
                     if (index == 0) {
                       // Pertemuan 4
@@ -205,6 +313,61 @@ class BerandaPage extends StatelessWidget {
             ),
           );
         },
+      ),
+      floatingActionButton: PopupMenuButton<String>(
+        offset: const Offset(0, -170),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        tooltip: 'Menu Pilihan',
+        onSelected: (String value) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Fitur $value belum tersedia'),
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+          const PopupMenuItem<String>(
+            value: 'Tambah Pertemuan',
+            child: Row(
+              children: [
+                Icon(Icons.add_circle_outline, color: Colors.blue),
+                SizedBox(width: 10),
+                Text('Tambah Pertemuan'),
+              ],
+            ),
+          ),
+          const PopupMenuItem<String>(
+            value: 'Pengaturan Lanjutan',
+            child: Row(
+              children: [
+                Icon(Icons.settings_outlined, color: Colors.blueGrey),
+                SizedBox(width: 10),
+                Text('Pengaturan Lanjutan'),
+              ],
+            ),
+          ),
+          const PopupMenuItem<String>(
+            value: 'Bantuan',
+            child: Row(
+              children: [
+                Icon(Icons.help_outline, color: Colors.green),
+                SizedBox(width: 10),
+                Text('Bantuan'),
+              ],
+            ),
+          ),
+        ],
+        child: Material(
+          color: Colors.blueAccent,
+          shape: const CircleBorder(),
+          elevation: 4,
+          child: const SizedBox(
+            width: 56,
+            height: 56,
+            child: Icon(Icons.add, color: Colors.white, size: 30),
+          ),
+        ),
       ),
     );
   }
