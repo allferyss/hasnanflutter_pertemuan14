@@ -3,6 +3,7 @@ import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan4.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan5.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan6.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan7.dart';
+import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan13.dart';
 
 class BerandaPage extends StatelessWidget {
   final Function({
@@ -120,6 +121,13 @@ class BerandaPage extends StatelessWidget {
         icon: Icons.menu_book,
         iconColor: Colors.cyan,
         bgColor: Color(0xFFECD8F8),
+      ),
+      _DashboardItem(
+        title: "Pertemuan 13",
+        subtitle: "Audio, Video & CRUD Produk",
+        icon: Icons.play_circle_fill,
+        iconColor: Colors.pink,
+        bgColor: Color(0xFFFDE8E9),
       ),
     ];
 
@@ -245,6 +253,14 @@ class BerandaPage extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text("Pertemuan 9 belum tersedia"),
+                        ),
+                      );
+                    } else if (index == 6) {
+                      // Pertemuan 13
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Pertemuan13Page(),
                         ),
                       );
                     }
