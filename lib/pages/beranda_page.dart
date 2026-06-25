@@ -4,6 +4,7 @@ import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan5.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan6.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan7.dart';
 import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan13.dart';
+import 'package:hasnan_latihan2pertemuan4/pertemuan/pertemuan14.dart';
 
 class BerandaPage extends StatelessWidget {
   final Function({
@@ -128,6 +129,13 @@ class BerandaPage extends StatelessWidget {
         icon: Icons.play_circle_fill,
         iconColor: Colors.pink,
         bgColor: Color(0xFFFDE8E9),
+      ),
+      _DashboardItem(
+        title: "Pertemuan 14",
+        subtitle: "Navigasi OpenStreetMap",
+        icon: Icons.map,
+        iconColor: Colors.teal,
+        bgColor: Color(0xFFD0F0EC),
       ),
     ];
 
@@ -261,6 +269,14 @@ class BerandaPage extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (context) => const Pertemuan13Page(),
+                        ),
+                      );
+                    } else if (index == 7) {
+                      // Pertemuan 14
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Pertemuan14Page(),
                         ),
                       );
                     }
